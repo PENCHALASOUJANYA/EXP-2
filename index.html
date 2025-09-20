@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Internship Portal">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            max-width: 700px;
+        }
+
+        fieldset {
+            border: none;
+            margin-bottom: 20px;
+            padding: 10px 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .inline-label {
+            display: inline-block;
+            margin-right: 20px;
+            margin-top: 10px;
+        }
+
+        .horizontal-group {
+            margin-top: 10px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: auto;
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        progress {
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Online Registration Application</h1>
+
+    <form action="/serverlogic" method="post" enctype="multipart/form-data">
+
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" required placeholder="Enter your full name" autofocus
+                maxlength="100">
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required placeholder="e.g. example@email.com">
+
+            <label for="password">Create Password:</label>
+            <input type="password" id="password" name="password" required placeholder="Enter a secure password"
+                minlength="6" maxlength="20">
+
+            <label for="phone">Mobile Number:</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit phone number">
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required min="18" max="60" placeholder="Enter your age">
+
+            <label>Gender:</label>
+            <div class="horizontal-group">
+                <label class="inline-label">
+                    <input type="radio" id="male" name="gender" value="Male" required> Male
+                </label>
+                <label class="inline-label">
+                    <input type="radio" id="female" name="gender" value="Female"> Female
+                </label>
+                <label class="inline-label">
+                    <input type="radio" id="other" name="gender" value="Other"> Other
+                </label>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Educational Details</legend>
+
+            <label>Select Your Courses:</label>
+            <div class="horizontal-group">
+                <label class="inline-label">
+                    <input type="checkbox" name="course_btech" value="B.Tech" required> B.Tech
+                </label>
+                <label class="inline-label">
+                    <input type="checkbox" name="course_mtech" value="M.Tech"> M.Tech
+                </label>
+                <label class="inline-label">
+                    <input type="checkbox" name="course_bca" value="BCA"> BCA
+                </label>
+                <label class="inline-label">
+                    <input type="checkbox" name="course_mca" value="MCA"> MCA
+                </label>
+                <label class="inline-label">
+                    <input type="checkbox" name="course_bsc" value="B.Sc"> B.Sc
+                </label>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Additional Information</legend>
+
+            <label for="resume">Upload Resume:</label>
+            <input type="file" id="resume" name="resume" required accept=".pdf,.doc,.docx">
+
+            <label for="website">Portfolio Website URL:</label>
+            <input type="url" id="website" name="website" required placeholder="https://yourportfolio.com">
+
+            <label for="search">How did you hear about us?</label>
+            <input type="search" id="search" name="search" required placeholder="Search or type here">
+
+            <label for="about">Why do you want to join this internship?</label>
+            <textarea id="about" name="about" required placeholder="Write your motivation here..."></textarea>
+
+            <label for="progress">Form Completion Progress:</label>
+            <progress id="progress" value="80" max="100">80%</progress>
+        </fieldset>
+
+        <input type="submit" value="Submit Registration">
+        <input type="reset" value="Reset Form">
+
+    </form>
+
+</body>
+
+</html>
